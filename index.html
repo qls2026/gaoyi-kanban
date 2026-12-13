@@ -93,19 +93,17 @@ footer{text-align:center;font-size:11.5px;color:#b3ac9f;padding:22px 10px}
 .links .lt{font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:2px}
 .links .lt .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);flex:none}
 .links .lh{font-size:12px;color:var(--muted);margin:2px 0 10px}
-.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lgrid a{display:flex;flex-direction:column;gap:2px;text-decoration:none;
-  background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+  background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:11px 10px;
   transition:.15s;position:relative}
 .lgrid a:active{background:#f0ece0;transform:scale(.985)}
-.lgrid a .n{font-size:13.5px;font-weight:600;color:var(--accent);line-height:1.35}
+.lgrid a .n{font-size:13px;font-weight:600;color:var(--accent);line-height:1.35;padding-right:14px}
 .lgrid a .d{font-size:11px;color:var(--muted);line-height:1.4}
-.lgrid a .go{position:absolute;right:10px;top:10px;font-size:12px;color:#c9c2b3}
-.lgrid a.hero{grid-column:1/-1;background:linear-gradient(135deg,#3f6f5a,#2f5344);border:none}
-.lgrid a.hero .n{color:#fff;font-size:14px}
-.lgrid a.hero .d{color:rgba(255,255,255,.78)}
-.lgrid a.hero .go{color:rgba(255,255,255,.7)}
-@media(max-width:380px){.lgrid{grid-template-columns:1fr}}
+.lgrid a .go{position:absolute;right:9px;top:9px;font-size:11px;color:#c9c2b3;line-height:1}
+.lgrid a{min-height:74px}
+.lgrid a *{position:relative;z-index:1}
+@media(max-width:380px){.lgrid a{min-height:0}}
 @media(max-width:400px){.kpis{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -122,7 +120,7 @@ footer{text-align:center;font-size:11.5px;color:#b3ac9f;padding:22px 10px}
     <div class="lt"><span class="dot"></span>官方信息直达</div>
     <div class="lh">高考政策、招录动态，以官方发布为准 · 点击直接打开官网</div>
     <div class="lgrid">
-      <a class="hero" href="https://www.zjzs.net/" target="_blank" rel="noopener">
+      <a href="https://www.zjzs.net/" target="_blank" rel="noopener">
         <span class="go">↗</span>
         <span class="n">浙江省教育考试院官网</span>
         <span class="d">选考科目要求、招生计划、录取进程、分数线（浙江最新政策第一手）</span>
@@ -136,11 +134,6 @@ footer{text-align:center;font-size:11.5px;color:#b3ac9f;padding:22px 10px}
         <span class="go">↗</span>
         <span class="n">阳光高考平台</span>
         <span class="d">教育部官方，招生章程与政策核对</span>
-      </a>
-      <a href="https://www.zjzs.net/" target="_blank" rel="noopener">
-        <span class="go">↗</span>
-        <span class="n">浙江省高考信息</span>
-        <span class="d">选考安排、成绩查询、录取进程</span>
       </a>
       <a href="http://www.wzms.com/" target="_blank" rel="noopener">
         <span class="go">↗</span>
