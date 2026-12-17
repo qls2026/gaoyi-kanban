@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>官方动态 · 高中规划</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fffdfa; --ink:#2b2b2b; --muted:#8a8378;
+  --accent:#3f6f5a; --accent2:#c9a227; --warn:#c0573c;
+  --line:#e8e3d8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;padding-bottom:70px}
+header{background:linear-gradient(135deg,#3f6f5a,#2f5344 60%);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:19px;font-weight:600;letter-spacing:.5px}
+header .sub{font-size:12.5px;opacity:.85;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header .back{color:#fff;text-decoration:none;font-size:12.5px;border:1px solid rgba(255,255,255,.4);
+  padding:2px 9px;border-radius:20px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+  margin-bottom:13px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px}
+.card h2 .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;flex:none;background:#ecf2ee;color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:9px 4px;text-align:center;cursor:pointer}
+.kpi .l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:19px;font-weight:700;color:var(--accent);margin-top:1px}
+.kpi.on{background:#eef4f0;border-color:#bcd4c6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.chip{font-size:12.5px;padding:5px 12px;border-radius:20px;background:#f1eee6;color:#5c564d;
+  border:1px solid var(--line);cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.item{display:flex;gap:9px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.item:last-child{border-bottom:0}
+.item .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+.item .dot.zju{background:#1a5fb4} .item .dot.chsi{background:#c9a227} .item .dot.wzms{background:#c0573c}
+.item .body{flex:1;min-width:0}
+.item .t{font-size:14px;line-height:1.5}
+.item .meta{font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;gap:7px;flex-wrap:wrap}
+.item .tag{background:#f1eee6;border-radius:4px;padding:0 5px;color:#6b655c}
+.item .d{margin-left:auto;flex:none;font-size:12px;color:var(--muted);padding-top:4px}
+.new{margin-left:4px;font-size:10px;background:#c0573c;color:#fff;border-radius:4px;padding:1px 4px;vertical-align:1px}
+.empty{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 0}
+footer{text-align:center;font-size:11.5px;color:var(--muted);padding:6px 0 20px}
+a.src{color:var(--accent);text-decoration:none}
+@media(max-width:380px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>官方动态 · 每日速递</h1>
+  <div class="sub">
+    <span id="upd">加载中…</span>
+    <a class="back" href="https://qls2026.github.io/gaoyi-kanban/">← 返回规划看板</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2><span class="ico">源</span>四个官方来源的最新条目</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="chips" id="chips" style="margin-top:11px"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ico">新</span>最新动态 <span id="cnt" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2>
+    <div id="list"></div>
+  </div>
+
+  <footer>
+    每日自动抓取 · 数据源：浙江省教育考试院 / 浙江大学本科招生网 / 阳光高考 / 浙江省温州中学<br>
+    点击条目可跳转原文
+  </footer>
+</div>
+
+<script>
+const SRC = {
+  zjzs:{name:'浙江省教育考试院', color:'#3f6f5a'},
+  zju: {name:'浙大本科招生网', color:'#1a5fb4'},
+  chsi:{name:'阳光高考',     color:'#c9a227'},
+  wzms:{name:'浙江省温州中学', color:'#c0573c'}
+};
+let FEED = {updated:'', counts:{}, items:[]};
+let active = 'all';
+const $ = s => document.querySelector(s);
+
+function today() {
+  const d = new Date(Date.now() + 8 * 3600 * 1000);
+  return d.toISOString().slice(0, 10);
+}
+function isNew(it) {
+  if (!it.firstSeen) return false;
+  const t = today();
+  return it.firstSeen === t || it.firstSeen === shift(t, -1);
+}
+function shift(ymd, n) {
+  const d = new Date(ymd + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function render() {
+  const counts = FEED.counts || {};
+  const total = Object.values(counts).reduce((a,b)=>a+b,0);
+  const kpis = ['all','zjzs','zju','chsi','wzms'];
+  $('#kpis').innerHTML = kpis.map(k=>{
+    const n = k==='all' ? total : (counts[k]||0);
+    const l = k==='all' ? '全部' : SRC[k].name.replace('浙江省','').replace('本科招生网','').replace('浙大','浙大');
+    return `<div class="kpi ${active===k?'on':''}" data-k="${k}"><div class="l">${esc(l)}</div><div class="v">${n}</div></div>`;
+  }).join('');
+
+  const cols = ['all', ...new Set(FEED.items.map(i=>i.src))];
+  $('#chips').innerHTML = cols.length>2 ? cols.map(c=>{
+    const label = c==='all' ? '全部栏目' : (SRC[c]?SRC[c].name:c);
+    return `<span class="chip ${active===c?'on':''}" data-k="${c}">${esc(label)}</span>`;
+  }).join('') : '';
+
+  const items = FEED.items.filter(i => active==='all' || i.src===active);
+  $('#cnt').textContent = `（${items.length} 条）`;
+  $('#list').innerHTML = items.length ? items.map(it=>{
+    const s = SRC[it.src] || {name:it.src};
+    return `<a class="item" href="${esc(it.url)}" target="_blank" rel="noopener">
+      <span class="dot ${it.src}"></span>
+      <span class="body">
+        <div class="t">${esc(it.title)}${isNew(it)?'<span class="new">新</span>':''}</div>
+        <div class="meta"><span>${esc(s.name)}</span><span class="tag">${esc(it.col||'')}</span></div>
+      </span>
+      <span class="d">${esc(it.date||'')}</span>
+    </a>`;
+  }).join('') : '<div class="empty">暂无条目</div>';
+
+  document.querySelectorAll('.kpi,.chip').forEach(el=>{
+    el.onclick = () => { active = el.dataset.k; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  });
+}
+
+fetch('feed.json?t=' + Date.now(), {cache:'no-store'})
+  .then(r=>r.json())
+  .then(d=>{
+    FEED = d;
+    /* 只展示最近 120 天内，最多 80 条 */
+    const cut = shift(today(), -120);
+    FEED.items = (d.items||[]).filter(i=>!i.date || i.date >= cut).slice(0,80);
+    $('#upd').textContent = '更新于 ' + (d.updated || '—');
+    render();
+  })
+  .catch(e=>{
+    $('#upd').textContent = '数据加载失败';
+    $('#list').innerHTML = '<div class="empty">无法读取 feed.json</div>';
+  });
+</script>
+</body>
+</html>
