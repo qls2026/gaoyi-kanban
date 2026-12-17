@@ -1,10 +1,123 @@
 {
- "updated": "2026-12-17 11:14",
+ "updated": "2026-12-17 11:19",
  "new": {
-  "zjzs": 0,
+  "zjzs": 1,
   "zju": 0,
   "chsi": 0,
-  "wzms": 0
+  "wzms": 13
  },
- "items": []
+ "items": [
+  {
+   "src": "wzms",
+   "col": "校园动态",
+   "title": "百年名校温州中学，“支”起了温独支的“半壁江山”",
+   "url": "https://mp.weixin.qq.com/s/JZZlEkDpK79lbO9nGZbC6w",
+   "date": "2025-01-13",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "校园动态",
+   "title": "开放交流，研学共长——2024年温州中学对外教学公开周侧记",
+   "url": "https://mp.weixin.qq.com/s/IthBxZfAjQ-EnKKZfGD0zg",
+   "date": "2024-12-30",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "校园动态",
+   "title": "2024年浙江省高中体育与健康新课程“关键问题解决”专题研训活动在浙江省温州中学顺利举行",
+   "url": "https://mp.weixin.qq.com/s/CVEVLEeTWJEVW-yUJunbHQ",
+   "date": "2024-12-25",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "校园动态",
+   "title": "【思弦湖讲坛】提升班主任法律素养，促进家校和谐沟通",
+   "url": "https://mp.weixin.qq.com/s/TPMDFw0FP2Dty3GlWIzQew",
+   "date": "2024-12-25",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "校园动态",
+   "title": "温州中学入选！省级美丽校园、美丽建筑典型案例出炉",
+   "url": "https://mp.weixin.qq.com/s/oAq-dtAeh0kDXTVo80qt-Q",
+   "date": "2024-12-12",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "zjzs",
+   "col": "普通高考",
+   "title": "浙江省教育考试院关于做好2025年1月选考和学考报名工作的通知",
+   "url": "https://www.zjzs.net/art/2024/9/18/art_46_10212.html",
+   "date": "2024-09-18",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "通知公告",
+   "title": "历史可追溯到温州府学堂、省立第十中学，百年名校温州中学的成功奥秘原来是……",
+   "url": "https://whs.wzedu.net.cn/art/art_158/art_20228.html",
+   "date": "2020-08-25",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "通知公告",
+   "title": "温州中学： 谱写基础教育华美新篇章丨激扬新时代温州人精神",
+   "url": "https://whs.wzedu.net.cn/art/art_158/art_20229.html",
+   "date": "2020-06-12",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "通知公告",
+   "title": "蝉联特等奖 | 我校张陈静老师喜获全市第十届微党课大赛特等奖",
+   "url": "https://whs.wzedu.net.cn/art/art_158/art_20230.html",
+   "date": "2020-06-04",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "通知公告",
+   "title": "北大学子备考锦囊｜邵奕佳：心之所向，素履可往",
+   "url": "https://whs.wzedu.net.cn/art/art_158/art_20231.html",
+   "date": "2020-05-26",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "学校动态",
+   "title": "这位温州人被誉为现代词学的开拓者和奠基人、“一代词宗”！他曾教给琦君读书背诗的方法",
+   "url": "https://whs.wzedu.net.cn/art/art_159/art_20400.html",
+   "date": "2019-10-31",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "学校动态",
+   "title": "中国传统文化中的道德和人格教育资源",
+   "url": "https://whs.wzedu.net.cn/art/art_159/art_20401.html",
+   "date": "2019-10-24",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "学校动态",
+   "title": "为什么一定要上一所好大学呢？",
+   "url": "https://whs.wzedu.net.cn/art/art_159/art_20402.html",
+   "date": "2019-10-24",
+   "first_seen": "2026-12-17 11:19"
+  },
+  {
+   "src": "wzms",
+   "col": "学校动态",
+   "title": "《春怨》不朽的原因：喜剧性的抒情",
+   "url": "https://whs.wzedu.net.cn/art/art_159/art_20403.html",
+   "date": "2019-10-24",
+   "first_seen": "2026-12-17 11:19"
+  }
+ ]
 }
